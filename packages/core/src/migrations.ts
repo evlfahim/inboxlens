@@ -46,4 +46,19 @@ export const MIGRATIONS: Migration[] = [
       INSERT INTO items_fts(rowid, title, body) SELECT rowid, title, body FROM items;
     `,
   },
+  {
+    version: 3,
+    name: "archive_history_and_read",
+    sql: `
+      ALTER TABLE items ADD COLUMN read INTEGER NOT NULL DEFAULT 0 CHECK (read IN (0,1));
+      CREATE TABLE archive_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        item_id TEXT NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+        action TEXT NOT NULL CHECK (action IN ('archive','restore')),
+        previous_archived INTEGER NOT NULL,
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX idx_archive_history_item ON archive_history(item_id);
+    `,
+  },
 ];

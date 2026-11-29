@@ -15,7 +15,7 @@ export interface SearchFilters {
 
 interface Row {
   id: string; source: string; title: string; body: string; tags: string;
-  starred: number; archived: number; created_at: string; raw_ref: string | null;
+  starred: number; archived: number; read: number; created_at: string; raw_ref: string | null;
   external_id: string | null; dedupe_hash: string | null;
 }
 
@@ -28,6 +28,7 @@ function rowToItem(r: Row): Item {
     tags: JSON.parse(r.tags || "[]"),
     starred: r.starred === 1,
     archived: r.archived === 1,
+    read: r.read === 1,
     created_at: r.created_at,
     raw_ref: r.raw_ref,
     external_id: r.external_id,
