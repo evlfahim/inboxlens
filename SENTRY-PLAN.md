@@ -28,7 +28,7 @@ TypeScript + Node.js (>=22), SQLite (better-sqlite3), localhost web UI (vanilla 
 Core logic (ingest, search, archive, export) lives in a framework-free `core` package with no UI imports; the web UI, CLI, and MCP server are thin adapters over it. Wrap as a plugin by importing `@inboxlens/core` (or exposing the MCP server) and registering it in any MCP-compatible client or Electron/VS Code extension.
 
 ## Steps
-- [ ] 1. Scaffold pnpm/npm workspace (core, web, cli, mcp) with TypeScript and vitest; run `npm test` to confirm the harness passes
+- [x] 1. Scaffold pnpm/npm workspace (core, web, cli, mcp) with TypeScript and vitest; run `npm test` to confirm the harness passes
 - [ ] 2. Define the item schema (id, source, title, body, tags, starred, archived, created_at, raw_ref) and create the SQLite migration in core; test schema creation
 - [ ] 3. Implement ingest adapters for mbox/IMAP email, plain-text notes, and clippings (URL+title+excerpt) into core; test with fixture files
 - [ ] 4. Implement full-text search (SQLite FTS5) and filters (source, tag, archived, date range) in core; test search/filter queries
