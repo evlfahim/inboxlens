@@ -29,7 +29,7 @@ Core logic (ingest, search, archive, export) lives in a framework-free `core` pa
 
 ## Steps
 - [x] 1. Scaffold pnpm/npm workspace (core, web, cli, mcp) with TypeScript and vitest; run `npm test` to confirm the harness passes
-- [ ] 2. Define the item schema (id, source, title, body, tags, starred, archived, created_at, raw_ref) and create the SQLite migration in core; test schema creation
+- [x] 2. Define the item schema (id, source, title, body, tags, starred, archived, created_at, raw_ref) and create the SQLite migration in core; test schema creation
 - [ ] 3. Implement ingest adapters for mbox/IMAP email, plain-text notes, and clippings (URL+title+excerpt) into core; test with fixture files
 - [ ] 4. Implement full-text search (SQLite FTS5) and filters (source, tag, archived, date range) in core; test search/filter queries
 - [ ] 5. Implement archive/restore/undo and archive-all-read in core; test state transitions
