@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import {
   openDatabase, searchItems, exportItems, archiveItem, restoreItem,
   archiveAllRead, undoArchive, toggleStar, setRead,
-  parseMbox, parseNote, parseClippings, ingestItems,
+  parseMbox, parseNote, parseClippings, ingestItems, syncPaths,
   type Item, type ItemSource, type Db,
 } from "@inboxlens/core";
 
@@ -208,6 +208,20 @@ export function buildProgram(): Command {
       try {
         const res = ingestItems(db, items);
         console.log(`ingested ${res.inserted} item(s), skipped ${res.skipped} duplicate(s)`);
+      } finally { db.close(); }
+    });
+
+  program
+    .command("sync")
+    .description("Sync a file or directory tree into the inbox (idempotent)")
+    .argument("<path>", "File or directory to sync")
+    .action((path) => {
+      const db = openDatabase(resolveDbPath(program.opts().db));
+      try {
+        const res = syncPaths(db, path);
+        console.log(`synced ${res.files} file(s): inserted ${res.inserted}, skipped ${res.skipped} duplicate(s)`);
+        for (const e of res.errors) console.error(`error in ${e.file}: ${e.error}`);
+        if (res.errors.length) process.exitCode = 1;
       } finally { db.close(); }
     });
 

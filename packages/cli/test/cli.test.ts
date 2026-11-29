@@ -108,3 +108,19 @@ describe("cli", () => {
     expect(logs.join("\n")).toContain("ingested 1");
   });
 });
+
+describe("cli sync", () => {
+  it("syncs a directory and is idempotent", async () => {
+    const { writeFileSync, mkdirSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const syncDir = join(dir, "sync");
+    mkdirSync(syncDir);
+    writeFileSync(join(syncDir, "n.txt"), "Sync Note\nbody");
+    await run(["sync", syncDir]);
+    expect(logs.join("\n")).toContain("inserted 1");
+    logs = [];
+    await run(["sync", syncDir]);
+    expect(logs.join("\n")).toContain("inserted 0");
+    expect(logs.join("\n")).toContain("skipped 1");
+  });
+});
