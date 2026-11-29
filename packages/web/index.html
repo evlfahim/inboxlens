@@ -1,5 +1,52 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>InboxLens</title></head>
-  <body><div id="app"></div><script type="module" src="/src/main.ts"></script></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InboxLens</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">InboxLens</div>
+      <input id="search" class="search" type="search" placeholder="Search inbox… ( / )" autocomplete="off" />
+      <div class="actions">
+        <button id="btn-seed" title="Load demo data">Seed demo</button>
+        <button id="btn-archive-read" title="Archive all read">Archive read</button>
+        <button id="btn-undo" title="Undo last archive">Undo</button>
+        <button id="btn-export" class="primary" title="Export (e)">Export</button>
+      </div>
+    </header>
+    <div class="filters">
+      <label>Source
+        <select id="filter-source">
+          <option value="">All</option>
+          <option value="email">Email</option>
+          <option value="note">Notes</option>
+          <option value="clipping">Clippings</option>
+        </select>
+      </label>
+      <label>Tag <input id="filter-tag" type="text" placeholder="tag" /></label>
+      <label>Status
+        <select id="filter-archived">
+          <option value="0">Unarchived</option>
+          <option value="1">Archived</option>
+          <option value="">All</option>
+        </select>
+      </label>
+      <label>Starred
+        <select id="filter-starred">
+          <option value="">Any</option>
+          <option value="1">Starred</option>
+          <option value="0">Unstarred</option>
+        </select>
+      </label>
+      <label>From <input id="filter-from" type="date" /></label>
+      <label>To <input id="filter-to" type="date" /></label>
+      <span id="count" class="count"></span>
+    </div>
+    <main id="list" class="list"></main>
+    <div id="toast" class="toast"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
