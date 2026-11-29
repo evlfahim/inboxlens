@@ -1,31 +1,73 @@
 # InboxLens
 
-Local-first triage inbox that unifies **email** (mbox/IMAP), **notes**, and **web clippings** into one searchable queue with one-click archive and export. Everything lives in a local SQLite database — no external services, nothing leaves your machine.
+A local-first triage inbox that unifies email, notes, and web clippings into one searchable queue with one-click archive and export — everything stays on your machine.
 
-## Quick start
+![InboxLens desktop](docs/screenshots/desktop.png)
+
+![InboxLens mobile](docs/screenshots/mobile.png)
+
+## Why InboxLens?
+
+Generic inbox tools treat email as the whole story. InboxLens treats your inbox as a triage queue across **email, notes, and clippings** — local-first, searchable, and exportable.
+
+| Tool | What it is | Why InboxLens is better |
+| --- | --- | --- |
+| Pizza Bot | Inbox for AI work | Built for AI agents, not personal email/notes/clippings |
+| OpenMessage | Messaging-only | No notes, no clippings, no export |
+| Paperweight | Privacy scan | A privacy check, not a daily triage inbox |
+| Forge | Maintainer console | A maintainer console, not a personal inbox |
+| void | CLI aggregator | A CLI aggregator, not a local-first searchable triage UI |
+
+## Features
+
+- **Unified local inbox** — email (mbox/IMAP), plain-text notes, and web clippings in one stream
+- **Full-text search** across all sources (SQLite FTS5) with filters by source, tag, archived, starred, and date range
+- **One-click archive/restore** with undo and archive-all-read
+- **One-click export** to Markdown / JSON / CSV with date-range and tag filters
+- **Tags, folders, starred/pinned items** with keyboard shortcuts
+- **Local-first storage** — single SQLite file, zero external services
+- **Local web UI** (localhost) plus a **CLI** for scripting and agent access
+- **Background sync and dedupe** — re-imports never duplicate (sha256 dedupe hash)
+
+## Install and run
 
 Requires Node.js >= 22.
 
 ```sh
 npm install
 npm run build
-npm test
 ```
 
 Run the web UI (localhost):
 
 ```sh
-npm run dev        # Vite dev server on http://localhost:5173 (API via middleware)
+npm run dev        # Vite dev server on http://localhost:5173
 # or, after build:
 npm run serve --workspace packages/web   # standalone API server on :4173
+```
+
+Use the CLI:
+
+```sh
+npx inboxlens list
+npx inboxlens search "meeting"
+npx inboxlens export --format markdown
 ```
 
 Seed demo data from the UI (button in the header) or via CLI:
 
 ```sh
 npx inboxlens ingest packages/core/test/fixtures/sample.note.txt
-npx inboxlens list
 ```
+
+## Tests
+
+```sh
+npm test          # vitest across all workspaces (core, web, cli, mcp)
+npm run build     # build core lib, web bundle, CLI bin, MCP server
+```
+
+Tests use temp databases/files under the OS temp folder and clean up after themselves.
 
 ## CLI
 
@@ -56,8 +98,6 @@ IDs may be unique prefixes. `sync` walks a directory tree (`.mbox`, `.json`, `.t
 - List, full-text search bar, filters (source / tag / archived / starred / date range)
 - One-click archive/restore, star, archive-all-read, undo, export (Markdown/JSON/CSV)
 - Keyboard shortcuts: `↑↓`/`j`/`k` move selection, `a` archive/restore, `s` star, `/` focus search, `e` export, `u` undo
-
-Dev mode: `npm run dev` (Vite on :5173, API served as middleware). Production-ish: `npm run serve --workspace packages/web` (standalone API on :4173).
 
 ## MCP server
 
