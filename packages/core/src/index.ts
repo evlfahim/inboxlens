@@ -8,3 +8,7 @@ export interface ScaffoldCheck {
 export function scaffoldCheck(): ScaffoldCheck {
   return { package: "@inboxlens/core", ok: true };
 }
+
+export * from "./schema.js";
+export * from "./migrations.js";
+export * from "./db.js";
