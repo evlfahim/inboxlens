@@ -28,4 +28,22 @@ export const MIGRATIONS: Migration[] = [
       CREATE UNIQUE INDEX idx_items_dedupe ON items(dedupe_hash) WHERE dedupe_hash IS NOT NULL;
     `,
   },
+  {
+    version: 2,
+    name: "create_fts",
+    sql: `
+      CREATE VIRTUAL TABLE items_fts USING fts5(title, body, content='items', content_rowid='rowid');
+      CREATE TRIGGER items_ai AFTER INSERT ON items BEGIN
+        INSERT INTO items_fts(rowid, title, body) VALUES (new.rowid, new.title, new.body);
+      END;
+      CREATE TRIGGER items_ad AFTER DELETE ON items BEGIN
+        INSERT INTO items_fts(items_fts, rowid, title, body) VALUES ('delete', old.rowid, old.title, old.body);
+      END;
+      CREATE TRIGGER items_au AFTER UPDATE ON items BEGIN
+        INSERT INTO items_fts(items_fts, rowid, title, body) VALUES ('delete', old.rowid, old.title, old.body);
+        INSERT INTO items_fts(rowid, title, body) VALUES (new.rowid, new.title, new.body);
+      END;
+      INSERT INTO items_fts(rowid, title, body) SELECT rowid, title, body FROM items;
+    `,
+  },
 ];
