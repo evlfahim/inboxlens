@@ -20,5 +20,5 @@ export default defineConfig({
   plugins: [apiPlugin()],
   server: { port: 5173 },
   preview: { port: 4173 },
-  test: { environment: "node" },
+  test: { environment: "jsdom" },
 });

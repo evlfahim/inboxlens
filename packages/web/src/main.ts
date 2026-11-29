@@ -7,8 +7,8 @@ const searchEl = $<HTMLInputElement>("search");
 const countEl = $("count");
 const toastEl = $("toast");
 
-let state: ListParams = {};
-let selectedId: string | null = null;
+let items: Item[] = [];
+let selectedIndex = 0;
 
 function toast(msg: string) {
   toastEl.textContent = msg;
@@ -30,21 +30,26 @@ function readFilters(): ListParams {
 }
 
 async function refresh() {
-  state = readFilters();
-  const { items, total } = await listItems(state);
+  const { items: list, total } = await listItems(readFilters());
+  items = list;
   countEl.textContent = `${total} item${total === 1 ? "" : "s"}`;
-  render(items);
+  if (selectedIndex >= items.length) selectedIndex = Math.max(0, items.length - 1);
+  render();
 }
 
-function render(items: Item[]) {
+function selectedItem(): Item | null {
+  return items[selectedIndex] ?? null;
+}
+
+function render() {
   listEl.innerHTML = "";
   if (!items.length) {
     listEl.innerHTML = `<div class="empty">No items. Try seeding demo data or adjusting filters.</div>`;
     return;
   }
-  for (const it of items) {
+  items.forEach((it, i) => {
     const el = document.createElement("article");
-    el.className = "item" + (it.archived ? " archived" : "");
+    el.className = "item" + (it.archived ? " archived" : "") + (i === selectedIndex ? " selected" : "");
     el.dataset.id = it.id;
     el.innerHTML = `
       <div>
@@ -61,9 +66,10 @@ function render(items: Item[]) {
         <button class="star ${it.starred ? "on" : ""}" data-action="star" title="Star (s)">${it.starred ? "★" : "☆"}</button>
         <button data-action="${it.archived ? "restore" : "archive"}">${it.archived ? "Restore" : "Archive"}</button>
       </div>`;
+    el.addEventListener("click", () => { selectedIndex = i; render(); });
     listEl.appendChild(el);
-  }
-  selectedId = items[0]?.id ?? null;
+  });
+  listEl.querySelector(".item.selected")?.scrollIntoView({ block: "nearest" });
 }
 
 function escapeHtml(s: string): string {
@@ -122,17 +128,28 @@ $("btn-export").addEventListener("click", async () => {
   toast(`Exported ${filename}`);
 });
 
-document.addEventListener("keydown", async (e) => {
+async function archiveSelected() {
+  const it = selectedItem();
+  if (!it) return;
+  if (it.archived) await restoreItem(it.id);
+  else await archiveItem(it.id);
+  toast(it.archived ? "Restored" : "Archived");
+  await refresh();
+}
+
+async function handleKey(e: KeyboardEvent) {
   const tag = (e.target as HTMLElement).tagName;
   const inField = tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
   if (e.key === "/" && !inField) { e.preventDefault(); searchEl.focus(); return; }
   if (inField) return;
-  const card = listEl.querySelector<HTMLElement>(".item");
-  const id = card?.dataset.id;
-  if (!id) return;
-  if (e.key === "a") { await archiveItem(id); await refresh(); }
-  else if (e.key === "s") { await toggleStar(id); await refresh(); }
-  else if (e.key === "e") { $("btn-export").click(); }
-});
+  if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); if (items.length) { selectedIndex = Math.min(items.length - 1, selectedIndex + 1); render(); } return; }
+  if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); if (items.length) { selectedIndex = Math.max(0, selectedIndex - 1); render(); } return; }
+  if (e.key === "a") { e.preventDefault(); await archiveSelected(); return; }
+  if (e.key === "s") { e.preventDefault(); const it = selectedItem(); if (it) { await toggleStar(it.id); await refresh(); } return; }
+  if (e.key === "e") { e.preventDefault(); $("btn-export").click(); return; }
+  if (e.key === "u") { e.preventDefault(); const r = await undoArchive(); toast(r.undone ? "Undone" : "Nothing to undo"); await refresh(); return; }
+}
 
-refresh();
+document.addEventListener("keydown", (e) => { handleKey(e).catch(err => toast(String(err))); });
+
+refresh().catch(err => toast(String(err)));
