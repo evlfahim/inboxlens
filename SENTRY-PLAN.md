@@ -40,4 +40,4 @@ Core logic (ingest, search, archive, export) lives in a framework-free `core` pa
 - [x] 10. Add keyboard shortcuts (a=archive, s=star, /=search, e=export) and a keyboard-driven archive flow; test via UI smoke check
 - [x] 11. Add MCP server exposing list/search/archive/export tools over stdio; test with an MCP client or direct tool call
 - [x] 12. Add packaging: `npm run build` producing core lib + web bundle + CLI bin; verify `npx inboxlens` runs
-- [ ] 13. Write README with quick start, CLI/UI/MCP usage, plugin integration (import core or run MCP server), and architecture notes
+- [x] 13. Write README with quick start, CLI/UI/MCP usage, plugin integration (import core or run MCP server), and architecture notes
