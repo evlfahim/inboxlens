@@ -1,0 +1,20 @@
+{
+  "name": "@inboxlens/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "inboxlens": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@inboxlens/core": "*",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

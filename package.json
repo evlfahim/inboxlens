@@ -1,0 +1,23 @@
+{
+  "name": "inboxlens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first triage inbox for email, notes, and clippings",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev": "npm run dev --workspace packages/web",
+    "pretest": "npm run build --workspace @inboxlens/core"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
