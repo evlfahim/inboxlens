@@ -1,1 +1,2 @@
-export { scaffoldCheck } from "@inboxlens/core";
+export { createMcpServer } from "./server.js";
+export type { McpServerOptions } from "./server.js";
