@@ -1,0 +1,16 @@
+From sender@example.com Sat Nov 29 10:00:00 2026
+From: sender@example.com
+To: me@example.com
+Subject: Hello world
+Date: Sat, 29 Nov 2026 10:00:00 +0000
+Message-ID: <msg-1@example.com>
+
+First email body.
+
+From sender@example.com Sat Nov 29 11:00:00 2026
+From: sender@example.com
+Subject: Second email
+Date: Sat, 29 Nov 2026 11:00:00 +0000
+Message-ID: <msg-2@example.com>
+
+Second body.

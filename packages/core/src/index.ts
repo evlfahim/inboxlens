@@ -12,3 +12,4 @@ export function scaffoldCheck(): ScaffoldCheck {
 export * from "./schema.js";
 export * from "./migrations.js";
 export * from "./db.js";
+export * from "./ingest/index.js";
