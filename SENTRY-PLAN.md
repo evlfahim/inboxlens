@@ -36,7 +36,7 @@ Core logic (ingest, search, archive, export) lives in a framework-free `core` pa
 - [x] 6. Implement export to Markdown/JSON/CSV with filters in core; test exported output against fixtures
 - [x] 7. Build the localhost web UI (Vite + vanilla TS): list, search bar, filters, one-click archive, export button; run dev server and verify in browser
 - [x] 8. Build the CLI (`inboxlens list/search/archive/export`) over core; test each command against a temp database
-- [ ] 9. Add dedupe on re-ingest (hash of source+external id) and a `sync` command; test idempotent import
+- [x] 9. Add dedupe on re-ingest (hash of source+external id) and a `sync` command; test idempotent import
 - [ ] 10. Add keyboard shortcuts (a=archive, s=star, /=search, e=export) and a keyboard-driven archive flow; test via UI smoke check
 - [ ] 11. Add MCP server exposing list/search/archive/export tools over stdio; test with an MCP client or direct tool call
 - [ ] 12. Add packaging: `npm run build` producing core lib + web bundle + CLI bin; verify `npx inboxlens` runs
