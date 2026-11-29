@@ -15,3 +15,4 @@ export * from "./db.js";
 export * from "./ingest/index.js";
 export * from "./search.js";
 export * from "./archive.js";
+export * from "./export.js";
